@@ -1,0 +1,38 @@
+<h1>{{ isEdit ? 'Edit' : 'Create' }} Flag</h1>
+
+<form (ngSubmit)="save()" class="flag-form">
+  <label>
+    ID (snake_case)
+    <input [(ngModel)]="flag.id" name="id" [disabled]="isEdit" required />
+  </label>
+
+  <label>
+    Name
+    <input [(ngModel)]="flag.name" name="name" required />
+  </label>
+
+  <label>
+    Description
+    <textarea [(ngModel)]="flag.description" name="description"></textarea>
+  </label>
+
+  <label>
+    Category
+    <select [(ngModel)]="flag.category" name="category">
+      <option value="gameplay">Gameplay</option>
+      <option value="content">Content</option>
+      <option value="system">System</option>
+      <option value="debug">Debug</option>
+    </select>
+  </label>
+
+  <label class="checkbox-label">
+    <input type="checkbox" [(ngModel)]="flag.enabled" name="enabled" />
+    Enabled by default
+  </label>
+
+  <div class="actions">
+    <button type="submit">Save</button>
+    <a routerLink="/">Cancel</a>
+  </div>
+</form>

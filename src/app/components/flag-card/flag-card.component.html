@@ -1,0 +1,12 @@
+<div class="flag-card" [class.enabled]="flag.enabled">
+  <div class="flag-header">
+    <span class="category-badge">{{ flag.category }}</span>
+    <label class="toggle">
+      <input type="checkbox" [checked]="flag.enabled" (change)="onToggle()" />
+      <span class="slider"></span>
+    </label>
+  </div>
+  <h3>{{ flag.name }}</h3>
+  <p>{{ flag.description }}</p>
+  <a [routerLink]="['/edit', flag.id]" class="edit-link">Edit</a>
+</div>
